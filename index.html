@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-AR">
+<!-- <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Carta digital: elegí tus platos y reservá tu pedido.">
+  <title>Carta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/carta.css">
+</head> -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="fotos/logo-removebg-preview.png" type="image/webp">
+    <title>Carta</title>
+    <meta name="description"
+        content="Carta digital: elegí tus platos y reservá tu pedido.">
+    <meta property="og:url" content="https://c4rt4d3m0.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Carta">
+    <meta property="og:description"
+        content="Carta digital: elegí tus platos y reservá tu pedido.">
+    <meta property="og:image" content="https://c4rt4d3m0.vercel.app/fotos/logo-removebg-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:domain" content="c4rt4d3m0.vercel.app">
+    <meta property="twitter:url" content="https://c4rt4d3m0.vercel.app/">
+    <meta name="twitter:title" content="Carta">
+    <meta name="twitter:description"
+        content="Carta digital: elegí tus platos y reservá tu pedido.">
+    <meta name="twitter:image" content="https://c4rt4d3m0.vercel.app/fotos/logo-removebg-preview.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/carta.css">
+</head>
+<body>
+  <header class="top">
+    <p class="label">Carta digital</p>
+    <h1 id="local-nombre">Cargando…</h1>
+  </header>
+
+  <nav id="cats" class="cats" aria-label="Filtrar la carta" hidden></nav>
+  <main id="menu" class="menu" aria-live="polite" aria-busy="true"></main>
+  <noscript><p class="empty">Necesitás activar JavaScript para ver la carta.</p></noscript>
+
+  <button id="cart-bar" class="cart-bar" type="button" hidden>
+    <span class="cart-bar-l">Ver pedido <b id="cart-count">0</b></span>
+    <span id="cart-total" class="cart-bar-r"></span>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div id="sheet-root" class="sheet"></div>
+  </dialog>
+
+  <script type="module" src="js/carta.js"></script>
+</body>
+</html>
