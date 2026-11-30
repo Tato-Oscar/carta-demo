@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-AR">
+<!-- <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Panel · Carta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/carta.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head> -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Panel Carta">
+    <link rel="manifest" href="manifest-admin.json">
+    <link rel="icon" href="fotos/logo_admin-removebg-preview.png" type="image/png">
+    <link rel="apple-touch-icon" href="fotos/panel-icon-180.png">
+    <title>Panel · Carta</title>
+    <meta name="description"
+        content="Carta digital: Panel admin.">
+    <meta property="og:url" content="https://c4rt4d3m0.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Panel · Carta">
+    <meta property="og:description"
+        content="Carta digital: Panel admin.">
+    <meta property="og:image" content="https://c4rt4d3m0.vercel.app/fotos/logo_admin-removebg-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:domain" content="c4rt4d3m0.vercel.app">
+    <meta property="twitter:url" content="https://c4rt4d3m0.vercel.app/">
+    <meta name="twitter:title" content="Carta">
+    <meta name="twitter:description"
+        content="Carta digital: elegí tus platos y reservá tu pedido.">
+    <meta name="twitter:image" content="https://c4rt4d3m0.vercel.app/fotos/logo_admin-removebg-preview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/carta.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/panel-extra.css">
+</head>
+<body>
+  <header class="adm-top">
+    <div>
+      <p class="label">Panel admin</p>
+      <h1 id="local-nombre">Cargando…</h1>
+    </div>
+    <div class="adm-actions">
+      <button id="btn-abierto" class="btn sm" type="button" hidden>Local</button>
+      <a id="ver-carta" class="btn ghost sm" href="#" target="_blank" rel="noopener" hidden>Ver carta</a>
+      <button id="btn-qr" class="btn ghost sm" type="button" hidden>QR carta</button>
+      <button id="btn-instalar" class="btn ghost sm" type="button" hidden>Instalar app</button>
+      <button id="btn-pass" class="btn ghost sm" type="button">Contraseña</button>
+      <button id="btn-salir" class="btn ghost sm" type="button">Salir</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab" role="tab" type="button" data-tab="dashboard" aria-selected="true">Dashboard</button>
+    <button class="tab" role="tab" type="button" data-tab="comidas" aria-selected="false">Comidas</button>
+    <button class="tab" role="tab" type="button" data-tab="pedidos" aria-selected="false">Pedidos</button>
+    <button class="tab" role="tab" type="button" data-tab="estadisticas" aria-selected="false">Estadísticas</button>
+    <button class="tab" role="tab" type="button" data-tab="ajustes" aria-selected="false">Ajustes</button>
+  </nav>
+
+  <main id="panel" class="panel" aria-live="polite"></main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <div id="dlg-root" class="sheet"></div>
+  </dialog>
+
+  <div id="print-area" class="print-only" aria-hidden="true"></div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

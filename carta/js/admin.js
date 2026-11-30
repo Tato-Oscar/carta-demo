@@ -122,9 +122,16 @@ function go(tab) {
   S.tab = tab;
   if (tab === 'pedidos') limpiarNuevos();
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
-  ({ dashboard: viewDashboard, comidas: viewComidas, pedidos: viewPedidos, ajustes: viewAjustes })[tab]();
+  ({ dashboard: viewDashboard, comidas: viewComidas, pedidos: viewPedidos, estadisticas: viewEstadisticas, ajustes: viewAjustes })[tab]();
 }
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
+
+/* ---------- Estadísticas + Excel (módulo aparte, se carga al abrir la pestaña) ---------- */
+function viewEstadisticas() {
+  import('./estadisticas.js')
+    .then((m) => m.viewEstadisticas({ supabase, panel, h, fmt, toast, fail, S }))
+    .catch(() => panel.replaceChildren(fail('No pudimos cargar las estadísticas.', viewEstadisticas)));
+}
 
 /* ---------- Dashboard ---------- */
 async function viewDashboard() {
@@ -141,6 +148,7 @@ async function viewDashboard() {
     h('div', { class: 'stats' },
       stat('Pedidos', String(data.totalPedidos)),
       stat('Pendientes', String(data.pendientes), 'hl'),
+      stat('En preparación', String(data.enPreparacion ?? 0)),
       stat('Ingresos cobrados', fmt.format(data.ingresos.total), 'hl'),
       stat('Por cobrar', fmt.format(data.porCobrar)),
       stat('Hoy', fmt.format(data.ingresos.hoy)),
@@ -424,7 +432,7 @@ function openForm(c) {
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
 /* ---------- Pedidos ---------- */
-const ESTADO = { pendiente: 'PENDIENTE', salio: 'SALIÓ', cancelado: 'CANCELADO' };
+const ESTADO = { pendiente: 'PENDIENTE', preparando: 'EN PREPARACIÓN', salio: 'SALIÓ', cancelado: 'CANCELADO' };
 const fecha = (iso) => new Date(iso).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Argentina/Buenos_Aires' });
 
 async function avisar(p) {
@@ -452,6 +460,7 @@ async function setEstado(p, estado, okMsg) {
   viewPedidos(true);
 }
 const marcarSalio = (p) => setEstado(p, 'salio', `Pedido #${p.id} marcado como salió`);
+const prepararPedido = (p) => setEstado(p, 'preparando', `Pedido #${p.id} en preparación`);
 function cancelar(p) {
   if (!confirm(`¿Cancelar el pedido #${p.id} de ${p.cliente_nombre}?`)) return;
   setEstado(p, 'cancelado', `Pedido #${p.id} cancelado`);
@@ -489,6 +498,9 @@ function pedidoCard(p) {
           ? h('button', { class: 'btn ghost sm', type: 'button', text: 'Imprimir comanda', 'aria-label': `Imprimir comanda del pedido ${p.id}`, onclick: () => imprimirComanda(p) })
           : null,
         p.estado === 'pendiente'
+          ? h('button', { class: 'btn sm prep', type: 'button', text: 'En preparación', 'aria-label': `Pasar el pedido ${p.id} a preparación`, onclick: () => prepararPedido(p) })
+          : null,
+        p.estado === 'pendiente' || p.estado === 'preparando'
           ? [
             h('button', { class: 'btn wa sm', type: 'button', text: 'Avisar por WhatsApp', onclick: () => avisar(p) }),
             h('button', { class: 'btn ghost sm', type: 'button', text: 'Salió', 'aria-label': `Marcar el pedido ${p.id} como salió sin avisar`, onclick: () => marcarSalio(p) }),
@@ -507,7 +519,7 @@ async function viewPedidos(silent = false) {
   const rid = ++S.rid;
   let list = $('#plist');
   if (!silent || !list) {
-    const filtros = [['pendiente', 'Pendientes'], ['salio', 'Salieron'], ['porcobrar', 'Sin cobrar'], ['cancelado', 'Cancelados'], ['todos', 'Todos']];
+    const filtros = [['pendiente', 'Pendientes'], ['preparando', 'En preparación'], ['salio', 'Salieron'], ['porcobrar', 'Sin cobrar'], ['cancelado', 'Cancelados'], ['todos', 'Todos']];
     list = h('div', { class: 'plist', id: 'plist' }, h('p', { class: 'muted', text: 'Cargando…' }));
     panel.replaceChildren(
       h('div', { class: 'toolbar' },
